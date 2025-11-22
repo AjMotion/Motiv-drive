@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Motiv Drive</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --gold: #D4AF37;
+            --dark-gold: #B8941E;
+            --black: #0A0A0A;
+            --dark-gray: #1A1A1A;
+            --medium-gray: #2A2A2A;
+            --light-gray: #3A3A3A;
+            --text-white: #FFFFFF;
+            --text-gray: #CCCCCC;
+            --success: #10B981;
+            --warning: #F59E0B;
+            --error: #EF4444;
+            --info: #3B82F6;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, var(--black) 0%, var(--dark-gray) 100%);
+            color: var(--text-white);
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 280px;
+            height: 100vh;
+            background: linear-gradient(180deg, var(--dark-gray) 0%, var(--black) 100%);
+            border-right: 1px solid rgba(212, 175, 55, 0.2);
+            padding: 2rem 0;
+            z-index: 1000;
+            overflow-y: auto;
+        }
+
+        .logo {
+            padding: 0 2rem 2rem;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+            margin-bottom: 2rem;
+        }
+
+        .logo h1 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--gold) 0%, var(--dark-gold) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .logo p {
+            font-size: 0.875rem;
+            color: var(--text-gray);
+            margin-top: 0.25rem;
+        }
+
+        .nav-menu {
+            list-style: none;
+        }
+
+        .nav-item {
+            padding: 0 1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem 1.25rem;
+            color: var(--text-gray);
+            text-decoration: none;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .nav-link:hover {
+            background: rgba(212, 175, 55, 0.1);
+            color: var(--gold);
+            transform: translateX(5px);
+        }
+
+        .nav-link.active {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.2) 0%, rgba(212, 175, 55, 0.1) 100%);
+            color: var(--gold);
+            border-left: 3px solid var(--gold);
+        }
+
+        .nav-icon {
+            font-size: 1.25rem;
+            width: 24px;
+            text-align: center;
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-left: 280px;
+            padding: 2rem;
+            min-height: 100vh;
+        }
+
+        /* Header */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .header h2 {
+            font-size: 2rem;
+            font-weight: 700;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            background: var(--medium-gray);
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--gold) 0%, var(--dark-gold) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, var(--medium-gray) 0%, var(--dark-gray) 100%);
+            padding: 1.5rem;
+            border-radius: 16px;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--gold) 0%, var(--dark-gold) 100%);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(212, 175, 55, 0.2);
+        }
+
+        .stat-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+
+        .stat-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .stat-icon.gold {
+            background: rgba(212, 175, 55, 0.15);
+            color: var(--gold);
+        }
+
+        .stat-icon.green {
+            background: rgba(16, 185, 129, 0.15);
+            color: var(--success);
+        }
+
+        .stat-icon.blue {
+            background: rgba(59, 130, 246, 0.15);
+            color: var(--info);
+        }
+
+        .stat-icon.orange {
+            background: rgba(245, 158, 11, 0.15);
+            color: var(--warning);
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+        }
+
+        .stat-label {
+            color: var(--text-gray);
+            font-size: 0.875rem;
+        }
+
+        /* Content Sections */
+        .content-section {
+            display: none;
+        }
+
+        .content-section.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+            }
+
+            .table-header h3 {
+                font-size: 1.25rem;
+                font-weight: 600;
+            }
+
+            .search-box {
+                position: relative;
+            }
+
+            .search-box input {
+                background: var(--dark-gray);
+                border: 1px solid rgba(212, 175, 55, 0.2);
+                padding: 0.75rem 1rem 0.75rem 2.5rem;
+                border-radius: 8px;
+                color: var(--text-white);
+                font-size: 0.875rem;
+                width: 300px;
+                transition: all 0.3s ease;
+            }
+
+            .search-box input:focus {
+                outline: none;
+                border-color: var(--gold);
+                box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1);
+            }
+
+            .search-icon {
+                position: absolute;
+                left: 0.75rem;
+
+                th {
+                    text-align: left;
+                    padding: 1rem 1.5rem;
+                    font-weight: 600;
+                    font-size: 0.875rem;
+                    color: var(--text-gray);
+                    text-transform: uppercase;
+                    letter-spacing: 0.5px;
+                }
+
+                tbody tr {
+                    border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+                    transition: all 0.2s ease;
+                }
+
+                tbody tr:hover {
+                    background: rgba(212, 175, 55, 0.05);
+                }
+
+                td {
+                    padding: 1rem 1.5rem;
+                    font-size: 0.875rem;
+                }
+
+                /* Status Badges */
+                .badge {
+                    display: inline-block;
+                    padding: 0.375rem 0.75rem;
+                    border-radius: 50px;
+                    font-size: 0.75rem;
+                    font-weight: 600;
+                    text-transform: uppercase;
+                    letter-spacing: 0.5px;
+                }
+
+                .badge.success {
+                    background: rgba(16, 185, 129, 0.15);
+                    color: var(--success);
+                }
+
+                .badge.warning {
+                    background: rgba(245, 158, 11, 0.15);
+                    color: var(--warning);
+                }
+
+                .badge.error {
+                    background: rgba(239, 68, 68, 0.15);
+                    color: var(--error);
+                }
+
+                .badge.info {
+                    background: rgba(59, 130, 246, 0.15);
+                    color: var(--info);
+                }
+
+                /* Action Buttons */
+                .action-btns {
+                    display: flex;
+                    gap: 0.5rem;
+                }
+
+                .btn {
+                    padding: 0.5rem 1rem;
+                    border: none;
+                    border-radius: 8px;
+                    font-size: 0.875rem;
+                    font-weight: 500;
+                    cursor: pointer;
+                    transition: all 0.3s ease;
+                    text-decoration: none;
+                    display: inline-flex;
+                    align-items: center;
+                    gap: 0.5rem;
+                }
+
+                .btn-primary {
+                    background: linear-gradient(135deg, var(--gold) 0%, var(--dark-gold) 100%);
+                    color: var(--black);
+                }
+
+                .btn-primary:hover {
+                    transform: translateY(-2px);
+                    box-shadow: 0 10px 20px rgba(212, 175, 55, 0.3);
+                }
+
+                .btn-secondary {
+                    background: var(--dark-gray);
+                    color: var(--text-white);
+                    border: 1px solid rgba(212, 175, 55, 0.2);
+                }
+
+                .btn-secondary:hover {
+                    background: var(--medium-gray);
+                }
+
+                .btn-success {
+                    background: rgba(16, 185, 129, 0.15);
+                    color: var(--success);
+                    border: 1px solid var(--success);
+                }
+
+                .btn-danger {
+                    background: rgba(239, 68, 68, 0.15);
+                    color: var(--error);
+                    border: 1px solid var(--error);
+                }
+
+                .btn-sm {
+                    padding: 0.375rem 0.75rem;
+                    font-size: 0.75rem;
+                }
+
+                /* Empty State */
+                .empty-state {
+                    text-align: center;
+                    padding: 4rem 2rem;
+                    color: var(--text-gray);
+                }
+
+                .empty-state-icon {
+                    font-size: 4rem;
+                    margin-bottom: 1rem;
+                    opacity: 0.5;
+                }
+
+                /* Loading Spinner */
+                .loading {
+                    text-align: center;
+                    padding: 3rem;
+                }
+
+                .spinner {
+                    border: 3px solid rgba(212, 175, 55, 0.1);
+                    border-top: 3px solid var(--gold);
+                    border-radius: 50%;
+                    width: 40px;
+                    height: 40px;
+                    animation: spin 1s linear infinite;
+                    margin: 0 auto;
+                }
+
+                @keyframes spin {
+                    0% {
+                        transform: rotate(0deg);
+                    }
+
+                    100% {
+                        transform: rotate(360deg);
+                    }
+                }
+
+                /* Responsive */
+                @media (max-width: 768px) {
+                    .sidebar {
+                        width: 80px;
+                    }
+
+                    .logo h1,
+                    .logo p,
+                    .nav-link span {
+                        display: none;
+                    }
+
+                    .main-content {
+                        margin-left: 80px;
+                    }
+
+                    .stats-grid {
+                        grid-template-columns: 1fr;
+                    }
+
+                    .search-box input {
+                        width: 200px;
+                    }
+                }
+    </style>
+</head>
+
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="logo">
+            <h1>MOTIV DRIVE</h1>
+            <p>Admin Dashboard</p>
+        </div>
+        <nav>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a class="nav-link active" data-section="dashboard">
+                        <span class="nav-icon">📊</span>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" data-section="bookings">
+                        <span class="nav-icon">📅</span>
+                        <span>Bookings</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" data-section="vehicles">
+                        <span class="nav-icon">🚗</span>
+                        <span>Vehicles</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" data-section="owners">
+                        <span class="nav-icon">👥</span>
+                        <span>Owners</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" data-section="users">
+                        <span class="nav-icon">👤</span>
+                        <span>Users</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" data-section="newsletter">
+                        <span class="nav-icon">📧</span>
+                        <span>Newsletter</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" data-section="reviews">
+                        <span class="nav-icon">⭐</span>
+                        <span>Reviews</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" data-section="transactions">
+                        <span class="nav-icon">💳</span>
+                        <span>Transactions</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Header -->
+        <header class="header">
+            <h2 id="pageTitle">Dashboard</h2>
+            <div class="user-info">
+                <div class="user-avatar">A</div>
+                <div>
+                    <div style="font-weight: 600;">Admin</div>
+                    <div style="font-size: 0.75rem; color: var(--text-gray);">Administrator</div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Dashboard Section -->
+        <section id="dashboard" class="content-section active">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon gold">📅</div>
+                    <div class="stat-value" id="totalBookings">0</div>
+                    <div class="stat-label">Total Bookings</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon green">🚗</div>
+                    <div class="stat-value" id="totalVehicles">0</div>
+                    <div class="stat-label">Total Vehicles</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon blue">👥</div>
+                    <div class="stat-value" id="totalOwners">0</div>
+                    <div class="stat-label">Total Owners</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon orange">⏳</div>
+                    <div class="stat-value" id="pendingOwners">0</div>
+                    <div class="stat-label">Pending Approvals</div>
+                </div>
+            </div>
+
+            <div class="table-container">
+                <div class="table-header">
+                    <h3>Recent Bookings</h3>
+                    <button class="btn btn-primary" onclick="showSection('bookings')">View All</button>
+                </div>
+                <div id="recentBookingsTable"></div>
+            </div>
+        </section>
+
+        <!-- Bookings Section -->
+        <section id="bookings" class="content-section">
+            <div class="table-container">
+                <div class="table-header">
+                    <h3>All Bookings</h3>
+                    <div class="search-box">
+                        <span class="search-icon">🔍</span>
+                        <input type="text" id="bookingSearch" placeholder="Search bookings...">
+                    </div>
+                </div>
+                <div id="bookingsTable" class="loading">
+                    <div class="spinner"></div>
+                    <p style="margin-top: 1rem; color: var(--text-gray);">Loading bookings...</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Vehicles Section -->
+        <section id="vehicles" class="content-section">
+            <div class="table-container">
+                <div class="table-header">
+                    <h3>Vehicle Inventory</h3>
+                    <div class="search-box">
+                        <span class="search-icon">🔍</span>
+                        <input type="text" id="vehicleSearch" placeholder="Search vehicles...">
+                    </div>
+                </div>
+                <div id="vehiclesTable" class="loading">
+                    <div class="spinner"></div>
+                    <p style="margin-top: 1rem; color: var(--text-gray);">Loading vehicles...</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Owners Section -->
+        <section id="owners" class="content-section">
+            <div class="table-container">
+                <div class="table-header">
+                    <h3>Owner Applications</h3>
+                    <div class="search-box">
+                        <span class="search-icon">🔍</span>
+                        <input type="text" id="ownerSearch" placeholder="Search owners...">
+                    </div>
+                </div>
+                <div id="ownersTable" class="loading">
+                    <div class="spinner"></div>
+                    <p style="margin-top: 1rem; color: var(--text-gray);">Loading owners...</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Users Section -->
+        <section id="users" class="content-section">
+            <div class="table-container">
+                <div class="table-header">
+                    <h3>User Management</h3>
+                    <div class="search-box">
+                        <span class="search-icon">🔍</span>
+                        <input type="text" id="userSearch" placeholder="Search users...">
+                    </div>
+                </div>
+                <div class="empty-state">
+                    <div class="empty-state-icon">👤</div>
+                    <h3>User Management Coming Soon</h3>
+                    <p>User administration features will be available in the next update.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Newsletter Section -->
+        <section id="newsletter" class="content-section">
+            <div class="table-container">
+                <div class="table-header">
+                    <h3>Newsletter Subscribers</h3>
+                    <button class="btn btn-primary">Export List</button>
+                </div>
+                <div class="empty-state">
+                    <div class="empty-state-icon">📧</div>
+                    <h3>Newsletter Management Coming Soon</h3>
+                    <p>Subscriber management and email campaigns will be available soon.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Reviews Section -->
+        <section id="reviews" class="content-section">
+            <div class="table-container">
+                <div class="table-header">
+                    <h3>Customer Reviews</h3>
+                    <div class="search-box">
+                        <span class="search-icon">🔍</span>
+                        <input type="text" placeholder="Search reviews...">
+                    </div>
+                </div>
+                <div class="empty-state">
+                    <div class="empty-state-icon">⭐</div>
+                    <h3>No Reviews Yet</h3>
+                    <p>Customer reviews will appear here once bookings are completed.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Transactions Section -->
+        <section id="transactions" class="content-section">
+            <div class="table-container">
+                <div class="table-header">
+                    <h3>Payment Transactions</h3>
+                    <div class="search-box">
+                        <span class="search-icon">🔍</span>
+                        <input type="text" placeholder="Search transactions...">
+                    </div>
+                </div>
+                <div class="empty-state">
+                    <div class="empty-state-icon">💳</div>
+                    <h3>No Transactions Yet</h3>
+                    <p>Payment transactions will be tracked here.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        const API_BASE = 'http://localhost:4000/api';
+
+        // Navigation
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const section = link.dataset.section;
+                showSection(section);
+
+                // Update active state
+                document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+                link.classList.add('active');
+            });
+        });
+
+        function showSection(sectionId) {
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            document.getElementById(sectionId).classList.add('active');
+
+            // Update page title
+            const titles = {
+                dashboard: 'Dashboard',
+                bookings: 'All Bookings',
+                vehicles: 'Vehicle Inventory',
+                owners: 'Owner Applications',
+                users: 'User Management',
+                newsletter: 'Newsletter Subscribers',
+                reviews: 'Customer Reviews',
+                transactions: 'Payment Transactions'
+            };
+            document.getElementById('pageTitle').textContent = titles[sectionId] || 'Dashboard';
+        }
+
+        // Fetch data
+        async function loadDashboardStats() {
+            try {
+                const [bookings, owners, vehicles] = await Promise.all([
+                    fetch(`${API_BASE}/bookings`).then(r => r.json()),
+                    fetch(`${API_BASE}/owners`).then(r => r.json()),
+                    fetch(`${API_BASE}/vehicles`).then(r => r.json())
+                ]);
+
+                document.getElementById('totalBookings').textContent = bookings.length;
+                document.getElementById('totalVehicles').textContent = vehicles.length;
+                document.getElementById('totalOwners').textContent = owners.length;
+                document.getElementById('pendingOwners').textContent = owners.filter(o => o.status === 'pending').length;
+
+                // Show recent bookings
+                renderRecentBookings(bookings.slice(0, 5));
+            } catch (error) {
+                console.error('Error loading stats:', error);
+            }
+        }
+
+        function renderRecentBookings(bookings) {
+            const container = document.getElementById('recentBookingsTable');
+
+            if (bookings.length === 0) {
+                container.innerHTML = '<div class="empty-state"><div class="empty-state-icon">📅</div><h3>No Bookings Yet</h3></div>';
+                return;
+            }
+
+            const html = `
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Booking ID</th>
+                            <th>Guest</th>
+                            <th>Vehicle</th>
+                            <th>Dates</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${bookings.map(b => `
+                            <tr>
+                                <td><strong>${b.id}</strong></td>
+                                <td>${b.guest_name}</td>
+                                <td>${b.model || b.category || 'N/A'}</td>
+                                <td>${formatDate(b.pickup_datetime)}</td>
+                                <td><span class="badge ${getStatusClass(b.status)}">${b.status}</span></td>
+                            </tr>
+                        `).join('')}
+                    </tbody>
+                </table>
+            `;
+            container.innerHTML = html;
+        }
+
+        async function loadBookings() {
+            try {
+                const response = await fetch(`${API_BASE}/bookings`);
+                const bookings = await response.json();
+                renderBookingsTable(bookings);
+            } catch (error) {
+                console.error('Error loading bookings:', error);
+                document.getElementById('bookingsTable').innerHTML = '<div class="empty-state"><h3>Error loading bookings</h3></div>';
+            }
+        }
+
+        function renderBookingsTable(bookings) {
+            const container = document.getElementById('bookingsTable');
+
+            if (bookings.length === 0) {
+                container.innerHTML = '<div class="empty-state"><div class="empty-state-icon">📅</div><h3>No Bookings Yet</h3></div>';
+                return;
+            }
+
+            const html = `
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Guest</th>
+                            <th>Contact</th>
+                            <th>Vehicle</th>
+                            <th>Pickup</th>
+                            <th>Return</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${bookings.map(b => `
+                            <tr>
+                                <td><strong>${b.id}</strong></td>
+
+        async function loadOwners() {
+            try {
+                const response = await fetch(`${ API_BASE } / owners`);
+                const owners = await response.json();
+                renderOwnersTable(owners);
+            } catch (error) {
+                console.error('Error loading owners:', error);
+            }
+        }
+
+        function renderOwnersTable(owners) {
+            const container = document.getElementById('ownersTable');
+
+            if (owners.length === 0) {
+                container.innerHTML = '<div class="empty-state"><div class="empty-state-icon">👥</div><h3>No Owner Applications</h3></div>';
+                return;
+            }
+
+            const html = `
+            < table >
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Contact</th>
+                            <th>Vehicle</th>
+                            <th>City</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${owners.map(o => `
+                            <tr>
+                                <td><strong>${o.id}</strong></td>
+                                <td>${o.name}</td>
+                                <td>${o.email}<br>${o.phone}</td>
+                                <td>${o.make} ${o.model || ''}</td>
+                                <td>${o.city || 'N/A'}</td>
+                                <td><span class="badge ${getStatusClass(o.status)}">${o.status}</span></td>
+                                <td>
+                                    <div class="action-btns">
+                                        ${o.status === 'pending' ? `
+                                            <button class="btn btn-sm btn-success">Approve</button>
+                                            <button class="btn btn-sm btn-danger">Reject</button>
+                                        ` : '<button class="btn btn-sm btn-secondary">View</button>'}
+                                    </div>
+                                </td>
+                            </tr>
+                        `).join('')}
+                    </tbody>
+                </table >
+                `;
+            container.innerHTML = html;
+        }
+
+        async function loadVehicles() {
+            try {
+                const response = await fetch(`${ API_BASE }/vehicles`);
+            const vehicles = await response.json();
+            renderVehiclesTable(vehicles);
+        } catch (error) {
+            console.error('Error loading vehicles:', error);
+        }
+        }
+
+        function renderVehiclesTable(vehicles) {
+            const container = document.getElementById('vehiclesTable');
+
+            if (vehicles.length === 0) {
+                container.innerHTML = `<div class="empty-state">
+                    <div class="empty-state-icon">🚗</div>
+                    <h3>No Vehicles Yet</h3>
+                </div>`;
+                return;
+            }
+
+            const html = `
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Vehicle</th>
+                            <th>Category</th>
+                            <th>Year</th>
+                            <th>Daily Rate</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${vehicles.map(v => `
+                            <tr>
+                                <td><strong>${v.id}</strong></td>
+                                <td>${v.make} ${v.model}</td>
+                                <td>${v.category}</td>
+                                <td>${v.year || 'N/A'}</td>
+                                <td>KSH ${Number(v.daily_rate).toLocaleString()}</td>
+                                <td><span class="badge ${getStatusClass(v.status)}">${v.status}</span></td>
+                                <td>
+                                    <div class="action-btns">
+                                        <button class="btn btn-sm btn-secondary">Edit</button>
+                                    </div>
+                                </td>
+                            </tr>
+                        `).join('')}
+                    </tbody>
+                </table>
+            `;
+            container.innerHTML = html;
+        }
+
+        function getStatusClass(status) {
+            const statusMap = {
+                pending: 'warning',
+                confirmed: 'info',
+                active: 'success',
+                completed: 'success',
+                cancelled: 'error',
+                approved: 'success',
+                rejected: 'error',
+                available: 'success',
+                rented: 'warning',
+                maintenance: 'error'
+            };
+            return statusMap[status] || 'info';
+        }
+
+        function formatDate(dateStr) {
+            if (!dateStr) return 'N/A';
+            const date = new Date(dateStr);
+            return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+        }
+
+        // Update booking status
+        async function updateStatus(bookingId, newStatus) {
+            try {
+                const response = await fetch(`${API_BASE}/bookings/${bookingId}`, {
+                    method: 'PATCH',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ status: newStatus })
+                });
+
+                if (response.ok) {
+                    alert(`Booking ${bookingId} has been ${newStatus}!`);
+                    loadBookings();
+                    loadDashboardStats();
+                } else {
+                    alert('Failed to update booking status');
+                }
+            } catch (error) {
+                console.error('Error updating status:', error);
+                alert('Error updating booking status');
+            }
+        }
+
+        // Search functionality
+        document.getElementById('bookingSearch')?.addEventListener('input', (e) => {
+            // Implement search filter
+        });
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            loadDashboardStats();
+            loadBookings();
+            loadOwners();
+            loadVehicles();
+        });
+    </script>
+</body>
+
+</html>

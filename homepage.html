@@ -1,0 +1,997 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Motiv — Premium Car Rentals</title>
+  <meta name="description" content="Motiv — Premium car rentals in Kenya. Book cars, SUVs, luxury, vans and buses.">
+
+  <!-- Fonts -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;700&family=Playfair+Display:wght@600;700&display=swap"
+    rel="stylesheet">
+
+  <style>
+    /* ---------------------------
+       Variables (Gold & Black Theme)
+       --------------------------- */
+    :root {
+      --bg: #050608;
+      --bg-alt: #0b0d14;
+      --card-bg: rgba(20, 20, 20, 0.6);
+      --glass-border: rgba(255, 255, 255, 0.08);
+      --txt: #f5f6f9;
+      --muted: #9ea3af;
+
+      /* Gold Accents */
+      --gold: #d4af37;
+      --gold-light: #f3e39f;
+      --gold-dim: rgba(212, 175, 55, 0.15);
+      --accent-grad: linear-gradient(135deg, var(--gold), var(--gold-light));
+
+      --radius: 14px;
+      --maxw: 1200px;
+      --transition: 300ms cubic-bezier(.2, .9, .3, 1);
+      --shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    }
+
+    /* Reset */
+    * {
+      box-sizing: border-box
+    }
+
+    html {
+      scroll-behavior: smooth
+    }
+
+    body {
+      margin: 0;
+      font-family: "Montserrat", system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at 50% 0%, #1a1a1a, var(--bg) 60%);
+      background-color: var(--bg);
+      color: var(--txt);
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+
+    /* Ambient Light */
+    .ambient {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+      background: radial-gradient(800px circle at var(--mx, 50%) var(--my, 50%), rgba(212, 175, 55, 0.06), transparent 40%);
+      transition: background 100ms linear;
+    }
+
+    /* Sticky Navbar */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 6%;
+      backdrop-filter: blur(12px);
+      background: rgba(5, 6, 8, 0.85);
+      border-bottom: 1px solid var(--glass-border);
+      transition: padding var(--transition);
+    }
+
+    nav.scrolled {
+      padding: 14px 6%;
+    }
+
+    .brand {
+      font-family: "Playfair Display", serif;
+      font-size: 1.6rem;
+      color: var(--gold);
+      letter-spacing: 1px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .brand span {
+      color: var(--txt);
+      font-size: 1.6rem;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: color var(--transition);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--gold);
+    }
+
+    .btn-nav {
+      padding: 8px 20px;
+      border: 1px solid var(--gold);
+      color: var(--gold) !important;
+      border-radius: 999px;
+      transition: all var(--transition);
+    }
+
+    .btn-nav:hover {
+      background: var(--gold);
+      color: #000 !important;
+    }
+
+    /* Container */
+    .container {
+      max-width: var(--maxw);
+      margin: 0 auto;
+      padding: 0 6%;
+    }
+
+    /* HERO */
+    .hero {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 75vh;
+      position: relative;
+      padding: 40px 0 80px;
+    }
+
+    .hero-inner {
+      width: 100%;
+      max-width: 1120px;
+      position: relative;
+    }
+
+    .hero-banner {
+      background-image: url('https://images.unsplash.com/photo-1617788138017-80ad40651399?auto=format&fit=crop&w=1600&q=80');
+      background-size: cover;
+      background-position: center;
+      border-radius: 24px;
+      min-height: 380px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--glass-border);
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(5, 6, 8, 0.3), rgba(5, 6, 8, 0.9));
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 48px;
+    }
+
+    .hero-title {
+      font-family: "Playfair Display", serif;
+      font-size: 3.2rem;
+      color: #fff;
+      margin: 0 0 12px;
+      letter-spacing: -0.5px;
+      line-height: 1.1;
+    }
+
+    .hero-sub {
+      color: var(--muted);
+      font-size: 1.1rem;
+      max-width: 600px;
+      margin-bottom: 24px;
+    }
+
+    /* Search Card */
+    .search-card {
+      position: relative;
+      margin-top: -60px;
+      background: #111;
+      border: 1px solid var(--glass-border);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1fr 280px;
+      gap: 24px;
+      align-items: end;
+      z-index: 10;
+    }
+
+    @media (max-width:980px) {
+      .search-card {
+        grid-template-columns: 1fr;
+        margin-top: -30px;
+      }
+    }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .tab {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      padding: 8px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--muted);
+      border: 1px solid transparent;
+      transition: all var(--transition);
+      font-size: 0.9rem;
+    }
+
+    .tab.active {
+      background: var(--gold-dim);
+      color: var(--gold);
+      border-color: var(--gold);
+    }
+
+    /* Form Inputs */
+    .row {
+      display: flex;
+      gap: 16px;
+    }
+
+    .col {
+      flex: 1;
+      min-width: 0;
+    }
+
+    label {
+      display: block;
+      color: var(--muted);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 6px;
+    }
+
+    .input-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--glass-border);
+      transition: border-color var(--transition);
+    }
+
+    .input-group:focus-within {
+      border-color: var(--gold);
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .input-group input,
+    .input-group select {
+      background: transparent;
+      border: none;
+      color: var(--txt);
+      width: 100%;
+      font-size: 0.95rem;
+      outline: none;
+      font-family: inherit;
+    }
+
+    .input-group img {
+      opacity: 0.5;
+    }
+
+    /* Search Button */
+    .search-btn {
+      background: var(--accent-grad);
+      color: #050608;
+      padding: 16px 32px;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+      font-weight: 700;
+      width: 100%;
+      font-size: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+
+    .search-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(212, 175, 55, 0.2);
+    }
+
+    /* Section Headers */
+    .section-header {
+      text-align: center;
+      margin: 80px 0 40px;
+    }
+
+    .section-title {
+      font-family: "Playfair Display", serif;
+      color: var(--gold);
+      margin: 0 0 10px;
+      font-size: 2.2rem;
+    }
+
+    .section-sub {
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    /* Filters */
+    .filters {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 40px
+    }
+
+    .filter-btn {
+      padding: 10px 20px;
+      border-radius: 999px;
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid var(--glass-border);
+      cursor: pointer;
+      transition: all var(--transition);
+      font-size: 0.9rem;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      border-color: var(--gold);
+      color: var(--gold);
+      background: var(--gold-dim);
+    }
+
+    /* Cards Grid */
+    .grid {
+      display: grid;
+      gap: 24px;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    }
+
+    .card {
+      background: var(--bg-alt);
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--glass-border);
+      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+      position: relative;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow);
+      border-color: var(--gold-dim);
+    }
+
+    .card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      display: block;
+      filter: brightness(0.9);
+      transition: filter 0.3s;
+    }
+
+    .card:hover img {
+      filter: brightness(1.1);
+    }
+
+    .card-body {
+      padding: 20px;
+    }
+
+    .card-title {
+      font-family: "Playfair Display", serif;
+      font-size: 1.4rem;
+      color: var(--txt);
+      margin-bottom: 4px;
+    }
+
+    .card-sub {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-bottom: 16px;
+      display: flex;
+      gap: 10px;
+    }
+
+    .card-sub span {
+      background: rgba(255, 255, 255, 0.05);
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 0.8rem;
+    }
+
+    .card-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid var(--glass-border);
+      padding-top: 16px;
+      margin-top: 16px;
+    }
+
+    .price {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--gold);
+    }
+
+    .book-link {
+      color: var(--txt);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      border-bottom: 1px solid var(--gold);
+      padding-bottom: 2px;
+      transition: color 0.2s;
+    }
+
+    .book-link:hover {
+      color: var(--gold);
+    }
+
+    /* How It Works */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+      text-align: center;
+    }
+
+    .step-item {
+      padding: 30px;
+      background: var(--bg-alt);
+      border-radius: 20px;
+      border: 1px solid var(--glass-border);
+    }
+
+    .step-icon {
+      font-size: 2.5rem;
+      color: var(--gold);
+      margin-bottom: 20px;
+    }
+
+    .step-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: var(--txt);
+    }
+
+    .step-desc {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    /* Why Choose Us */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+    }
+
+    .feature-card {
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+      padding: 24px;
+      background: rgba(255, 255, 255, 0.02);
+      border-radius: 16px;
+      border: 1px solid var(--glass-border);
+    }
+
+    .feature-icon {
+      min-width: 50px;
+      height: 50px;
+      background: var(--gold-dim);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+      font-size: 1.5rem;
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 100px;
+      background: #020202;
+      border-top: 1px solid var(--glass-border);
+      padding: 60px 0 30px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 40px;
+      margin-bottom: 40px;
+    }
+
+    .footer-col h4 {
+      color: var(--gold);
+      font-family: "Playfair Display", serif;
+      margin-bottom: 20px;
+      font-size: 1.2rem;
+    }
+
+    .footer-col ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .footer-col li {
+      margin-bottom: 12px;
+    }
+
+    .footer-col a {
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-col a:hover {
+      color: var(--gold);
+    }
+
+    .newsletter input {
+      width: 100%;
+      padding: 12px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--glass-border);
+      color: var(--txt);
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+
+    .newsletter button {
+      width: 100%;
+      padding: 12px;
+      background: var(--gold);
+      color: #000;
+      border: none;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .copyright {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      padding-top: 30px;
+    }
+
+    /* Utils */
+    .hide {
+      display: none
+    }
+
+    .fade-in {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s ease
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: none
+    }
+
+    @media (max-width:768px) {
+      .hero-title {
+        font-size: 2.4rem;
+      }
+
+      .search-card {
+        padding: 16px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="ambient" aria-hidden="true"></div>
+
+  <nav id="navbar">
+    <div class="brand">Motiv</div>
+    <div class="nav-links">
+      <a href="#home" class="active">Home</a>
+      <a href="#fleet">Fleet</a>
+      <a href="#how-it-works">How it Works</a>
+      <a href="#why-us">Why Us</a>
+      <a href="booking.html" class="btn-nav">Book Now</a>
+    </div>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <section class="container">
+    <div class="hero" id="home">
+      <div class="hero-inner">
+        <div class="hero-banner">
+          <div class="hero-overlay">
+            <h1 class="hero-title">The Art of Motion.</h1>
+            <p class="hero-sub">Experience the thrill of the road with our curated collection of premium vehicles.
+              Luxury, performance, and comfort tailored to you.</p>
+          </div>
+        </div>
+
+        <!-- SEARCH WIDGET -->
+        <div class="search-card fade-in">
+          <div style="flex:1">
+            <div class="tabs">
+              <div class="tab active" data-type="car"><span>Premium Cars</span></div>
+              <div class="tab" data-type="van"><span>Vans & Buses</span></div>
+            </div>
+
+            <div class="row">
+              <div class="col">
+                <label>Pickup Location</label>
+                <div class="input-group">
+                  <input id="pickup" type="text" placeholder="City or Airport">
+                </div>
+              </div>
+              <div class="col">
+                <label>Pickup Date</label>
+                <div class="input-group">
+                  <input id="pickupDate" type="date">
+                </div>
+              </div>
+              <div class="col">
+                <label>Return Date</label>
+                <div class="input-group">
+                  <input id="returnDate" type="date">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <button id="searchBtn" class="search-btn">Find Vehicle</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FLEET SECTION -->
+  <section class="container" id="fleet">
+    <div class="section-header fade-in">
+      <h2 class="section-title">Our Curated Fleet</h2>
+      <p class="section-sub">Choose from our exclusive selection of high-end vehicles.</p>
+    </div>
+
+    <div class="filters fade-in">
+      <button class="filter-btn active" data-filter="all">All Models</button>
+      <button class="filter-btn" data-filter="Luxury">Luxury</button>
+      <button class="filter-btn" data-filter="SUV">SUVs</button>
+      <button class="filter-btn" data-filter="Sporty">Sport</button>
+      <button class="filter-btn" data-filter="Family">Family</button>
+    </div>
+
+    <div id="cardsGrid" class="grid">
+      <!-- Cards populated via JS or static -->
+      <article class="card fade-in" data-category="SUV">
+        <img src="https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=800&q=80"
+          alt="Land Cruiser">
+        <div class="card-body">
+          <div class="card-title">Toyota Land Cruiser</div>
+          <div class="card-sub"><span>SUV</span> <span>7 Seats</span> <span>Auto</span></div>
+          <div class="card-foot">
+            <div class="price">Ksh 12,000 <span style="font-size:0.8rem; color:var(--muted); font-weight:400">/
+                day</span></div>
+            <a href="booking.html?model=Toyota%20Land%20Cruiser" class="book-link">Reserve Now</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card fade-in" data-category="Luxury">
+        <img src="https://images.unsplash.com/photo-1600253638957-7b7b2b6720f2?auto=format&fit=crop&w=800&q=80"
+          alt="Mercedes S-Class">
+        <div class="card-body">
+          <div class="card-title">Mercedes S-Class</div>
+          <div class="card-sub"><span>Luxury</span> <span>5 Seats</span> <span>Executive</span></div>
+          <div class="card-foot">
+            <div class="price">Ksh 18,000 <span style="font-size:0.8rem; color:var(--muted); font-weight:400">/
+                day</span></div>
+            <a href="booking.html?model=Mercedes%20S-Class" class="book-link">Reserve Now</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card fade-in" data-category="Sporty">
+        <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=800&q=80"
+          alt="Porsche 911">
+        <div class="card-body">
+          <div class="card-title">Porsche 911</div>
+          <div class="card-sub"><span>Sport</span> <span>2 Seats</span> <span>Fast</span></div>
+          <div class="card-foot">
+            <div class="price">Ksh 30,000 <span style="font-size:0.8rem; color:var(--muted); font-weight:400">/
+                day</span></div>
+            <a href="booking.html?model=Porsche%20911" class="book-link">Reserve Now</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card fade-in" data-category="Family" tabindex="0" aria-label="Toyota Alphard — Ksh 9,500 per day">
+        <img src="https://images.unsplash.com/photo-1619767886558-efdc259cde1a?auto=format&fit=crop&w=1200&q=60"
+          alt="Toyota Alphard">
+        <div class="card-body">
+          <div class="card-title">Toyota Alphard</div>
+          <div class="card-sub">Family • Spacious 7 seats</div>
+          <div class="card-foot">
+            <div style="font-weight:800; color:var(--electric)">Ksh 9,500 / day</div>
+            <a class="book-btn" href="booking.html?category=Family&model=Toyota%20Alphard">Book Now</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card fade-in" data-category="Mini Van" tabindex="0">
+        <img src="https://images.unsplash.com/photo-1609520505218-7421da267d8d?auto=format&fit=crop&w=1200&q=60"
+          alt="Toyota Noah">
+        <div class="card-body">
+          <div class="card-title">Toyota Noah</div>
+          <div class="card-sub">Mini Van • 8 Seats • Reliable</div>
+          <div class="card-foot">
+            <div style="font-weight:800; color:var(--electric)">Ksh 6,000 / day</div>
+            <a class="book-btn" href="booking.html?category=Mini%20Van&model=Toyota%20Noah">Book Now</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card fade-in" data-category="Bus" tabindex="0">
+        <img src="https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=1200&q=60"
+          alt="Toyota Coaster">
+        <div class="card-body">
+          <div class="card-title">Toyota Coaster</div>
+          <div class="card-sub">Bus • 22 Seats • Group Travel</div>
+          <div class="card-foot">
+            <div style="font-weight:800; color:var(--electric)">Ksh 15,000 / day</div>
+            <a class="book-btn" href="booking.html?category=Bus&model=Toyota%20Coaster">Book Now</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card fade-in" data-category="Compact" tabindex="0">
+        <img src="https://images.unsplash.com/photo-1541899481282-d53bffe3c35d?auto=format&fit=crop&w=1200&q=60"
+          alt="Toyota Vitz">
+        <div class="card-body">
+          <div class="card-title">Toyota Vitz</div>
+          <div class="card-sub">Compact • Economy • 5 Seats</div>
+          <div class="card-foot">
+            <div style="font-weight:800; color:var(--electric)">Ksh 3,500 / day</div>
+            <a class="book-btn" href="booking.html?category=Compact&model=Toyota%20Vitz">Book Now</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card fade-in" data-category="Electric" tabindex="0">
+        <img src="https://images.unsplash.com/photo-1560958089-b8a1929cea89?auto=format&fit=crop&w=1200&q=60"
+          alt="Tesla Model X">
+        <div class="card-body">
+          <div class="card-title">Tesla Model X</div>
+          <div class="card-sub">Electric • Future • Autopilot</div>
+          <div class="card-foot">
+            <div style="font-weight:800; color:var(--electric)">Ksh 25,000 / day</div>
+            <a class="book-btn" href="booking.html?category=Electric&model=Tesla%20Model%20X">Book Now</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- DESTINATIONS -->
+  <section id="destinations" style="margin-top:60px">
+    <h2 class="section-title">Explore Kenya</h2>
+    <p class="section-sub" style="text-align:center; margin-top:-10px">From the city to the savannah, we get you there.
+    </p>
+
+    <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap:20px">
+      <div class="card fade-in" style="height:240px; position:relative; border:none">
+        <img src="https://images.unsplash.com/photo-1621929903564-4006325688d7?auto=format&fit=crop&w=800&q=60"
+          alt="Nairobi" style="height:100%; filter:brightness(0.7)">
+        <div style="position:absolute; bottom:20px; left:20px; z-index:2">
+          <h3 style="color:#fff; margin:0; font-size:1.4rem">Nairobi</h3>
+          <div style="color:var(--gold)">City Center & Environs</div>
+        </div>
+      </div>
+
+      <div class="card fade-in" style="height:240px; position:relative; border:none">
+        <img src="https://images.unsplash.com/photo-1534705867302-2a413491a9bc?auto=format&fit=crop&w=800&q=60"
+          alt="Mombasa" style="height:100%; filter:brightness(0.7)">
+        <div style="position:absolute; bottom:20px; left:20px; z-index:2">
+          <h3 style="color:#fff; margin:0; font-size:1.4rem">Mombasa</h3>
+          <div style="color:var(--gold)">Coastal Adventures</div>
+        </div>
+      </div>
+
+      <div class="card fade-in" style="height:240px; position:relative; border:none">
+        <img src="https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&fit=crop&w=800&q=60"
+          alt="Maasai Mara" style="height:100%; filter:brightness(0.7)">
+        <div style="position:absolute; bottom:20px; left:20px; z-index:2">
+          <h3 style="color:#fff; margin:0; font-size:1.4rem">Maasai Mara</h3>
+          <div style="color:var(--gold)">Safari Expeditions</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="container" id="how-it-works">
+    <div class="section-header fade-in">
+      <h2 class="section-title">How It Works</h2>
+      <p class="section-sub">Seamless rental experience in three simple steps.</p>
+    </div>
+    <div class="steps-grid fade-in">
+      <div class="step-item">
+        <div class="step-icon">01</div>
+        <h3 class="step-title">Choose Your Ride</h3>
+        <p class="step-desc">Browse our extensive fleet and select the perfect vehicle for your journey.</p>
+      </div>
+      <div class="step-item">
+        <div class="step-icon">02</div>
+        <h3 class="step-title">Book Online</h3>
+        <p class="step-desc">Fill out our secure booking form with your dates and preferences.</p>
+      </div>
+      <div class="step-item">
+        <div class="step-icon">03</div>
+        <h3 class="step-title">Drive Away</h3>
+        <p class="step-desc">Pick up your car or get it delivered, and enjoy the open road.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY CHOOSE US -->
+  <section class="container" id="why-us" style="margin-top: 100px;">
+    <div class="section-header fade-in">
+      <h2 class="section-title">Why Choose Motiv</h2>
+    </div>
+    <div class="features-grid fade-in">
+      <div class="feature-card">
+        <div class="feature-icon">★</div>
+        <div>
+          <h3 class="step-title">Premium Quality</h3>
+          <p class="step-desc">All vehicles are meticulously maintained and detailed before every rental.</p>
+        </div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🛡</div>
+        <div>
+          <h3 class="step-title">Comprehensive Insurance</h3>
+          <p class="step-desc">Drive with peace of mind knowing you are fully covered on the road.</p>
+        </div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🎧</div>
+        <div>
+          <h3 class="step-title">24/7 Support</h3>
+          <p class="step-desc">Our concierge team is available around the clock to assist you.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="brand" style="margin-bottom: 20px;">Motiv</div>
+          <p style="color:var(--muted)">Premium car rentals in Kenya. Elevating your journey with style and comfort.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Links</h4>
+          <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#fleet">Fleet</a></li>
+            <li><a href="booking.html">Book Now</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <ul>
+            <li>Nairobi, Kenya</li>
+            <li>+254 700 000 000</li>
+            <li>info@motiv.co.ke</li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Newsletter</h4>
+          <div class="newsletter">
+            <input type="email" placeholder="Your email address">
+            <button>Subscribe</button>
+          </div>
+        </div>
+      </div>
+      <div class="copyright">
+        &copy; 2025 Motiv. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Navbar Scroll Effect
+    window.addEventListener('scroll', () => {
+      const nav = document.getElementById('navbar');
+      if (window.scrollY > 50) nav.classList.add('scrolled');
+      else nav.classList.remove('scrolled');
+    });
+
+    // Mouse Ambient Effect
+    document.addEventListener('mousemove', (e) => {
+      const mx = (e.clientX / window.innerWidth) * 100;
+      const my = (e.clientY / window.innerHeight) * 100;
+      document.querySelector('.ambient').style.setProperty('--mx', mx + '%');
+      document.querySelector('.ambient').style.setProperty('--my', my + '%');
+    });
+
+    // Filter Logic
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('.card');
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+        cards.forEach(card => {
+          if (filter === 'all' || card.dataset.category === filter) {
+            card.classList.remove('hide');
+            setTimeout(() => card.classList.add('visible'), 50);
+          } else {
+            card.classList.add('hide');
+            card.classList.remove('visible');
+          }
+        });
+      });
+    });
+
+    // Search Redirect
+    document.getElementById('searchBtn').addEventListener('click', () => {
+      const pickup = document.getElementById('pickup').value;
+      const date = document.getElementById('pickupDate').value;
+      const params = new URLSearchParams();
+      if (pickup) params.set('pickupLocation', pickup);
+      if (date) params.set('pickupDate', date);
+      window.location.href = 'booking.html?' + params.toString();
+    });
+
+    // Intersection Observer for Fade In
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+  </script>
+</body>
+
+</html>

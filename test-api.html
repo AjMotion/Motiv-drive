@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API Endpoint Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+
+        .test-box {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        button {
+            background: #d4af37;
+            color: black;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background: #b4941f;
+        }
+
+        pre {
+            background: #f0f0f0;
+            padding: 15px;
+            border-radius: 4px;
+            overflow-x: auto;
+        }
+
+        .success {
+            color: green;
+        }
+
+        .error {
+            color: red;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>🔍 API Endpoint Verification</h1>
+
+    <div class="test-box">
+        <h2>Test: GET /api/bookings/:id</h2>
+        <p>Click the button to test the endpoint that was showing 404 errors:</p>
+        <button onclick="testBookingEndpoint()">Test Booking Endpoint</button>
+        <div id="result"></div>
+    </div>
+
+    <div class="test-box">
+        <h2>All Available Endpoints:</h2>
+        <button onclick="testAllEndpoints()">Test All Endpoints</button>
+        <div id="all-results"></div>
+    </div>
+
+    <script>
+        const API_BASE = 'http://localhost:4000/api';
+
+        async function testBookingEndpoint() {
+            const resultDiv = document.getElementById('result');
+            resultDiv.innerHTML = '<p>Testing...</p>';
+
+            try {
+                const response = await fetch(`${API_BASE}/bookings/ADR-CTHYNL_0`);
+                const data = await response.json();
+
+                if (response.ok) {
+                    resultDiv.innerHTML = `
+                        <p class="success">✅ SUCCESS! Endpoint is working!</p>
+                        <p><strong>Status:</strong> ${response.status} OK</p>
+                        <p><strong>Response:</strong></p>
+                        <pre>${JSON.stringify(data, null, 2)}</pre>
+                    `;
+                } else {
+                    resultDiv.innerHTML = `
+                        <p class="error">❌ Error: ${response.status}</p>
+                        <pre>${JSON.stringify(data, null, 2)}</pre>
+                    `;
+                }
+            } catch (error) {
+                resultDiv.innerHTML = `
+                    <p class="error">❌ Network Error: ${error.message}</p>
+                    <p>Make sure the server is running on port 4000</p>
+                `;
+            }
+        }
+
+        async function testAllEndpoints() {
+            const resultsDiv = document.getElementById('all-results');
+            resultsDiv.innerHTML = '<p>Testing all endpoints...</p>';
+
+            const endpoints = [
+                { name: 'All Bookings', url: `${API_BASE}/bookings` },
+                { name: 'Single Booking', url: `${API_BASE}/bookings/ADR-CTHYNL_0` },
+                { name: 'All Vehicles', url: `${API_BASE}/vehicles` },
+                { name: 'All Owners', url: `${API_BASE}/owners` }
+            ];
+
+            let html = '<ul>';
+
+            for (const endpoint of endpoints) {
+                try {
+                    const response = await fetch(endpoint.url);
+                    const data = await response.json();
+                    const status = response.ok ?
+                        `<span class="success">✅ ${response.status} OK</span>` :
+                        `<span class="error">❌ ${response.status}</span>`;
+
+                    html += `<li><strong>${endpoint.name}:</strong> ${status}</li>`;
+                } catch (error) {
+                    html += `<li><strong>${endpoint.name}:</strong> <span class="error">❌ ${error.message}</span></li>`;
+                }
+            }
+
+            html += '</ul>';
+            resultsDiv.innerHTML = html;
+        }
+
+        // Auto-test on page load
+        window.addEventListener('DOMContentLoaded', () => {
+            testBookingEndpoint();
+        });
+    </script>
+</body>
+
+</html>

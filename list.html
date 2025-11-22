@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Aurum Drive — List Your Car</title>
+  <meta name="description" content="Earn with Aurum Drive. List your car, get professional support, and start receiving bookings." />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&family=Playfair+Display:wght@600&display=swap" rel="stylesheet" />
+  <style>
+    :root{--bg:#050608;--bg-alt:#0b0d14;--text:#f5f6f9;--muted:#9ea3af;--gold:#d4af37;--accent:#f3e39f;--soft:rgba(255,255,255,0.08);--radius:18px;--max:1100px;--shadow:0 24px 60px rgba(5,6,8,0.65)}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:'Montserrat',sans-serif;background:radial-gradient(900px 520px at 80% 85%,rgba(255,255,255,0.04),transparent),var(--bg);color:var(--text);line-height:1.5}
+    a{text-decoration:none;color:inherit}
+    header{padding:26px clamp(1.5rem,5vw,3rem) 12px}
+    .top{max-width:var(--max);margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .brand{font-family:'Playfair Display',serif;font-size:1.55rem;letter-spacing:.08em;text-transform:uppercase;display:flex;align-items:center;gap:10px}
+    .brand span{padding:4px 12px;border-radius:999px;background:linear-gradient(135deg,var(--gold),var(--accent));color:#111;font-weight:700;font-size:.85rem}
+    .links{display:flex;gap:18px;color:var(--muted);font-size:.95rem}
+    .links a:hover{color:var(--accent)}
+
+    .hero{padding:30px clamp(1.5rem,5vw,3rem) 60px}
+    .hero-inner{max-width:var(--max);margin:0 auto;background:linear-gradient(130deg,rgba(5,6,8,.85),rgba(5,6,8,.55));border:1px solid var(--soft);border-radius:var(--radius);padding:42px;display:grid;gap:14px;backdrop-filter:blur(12px);position:relative;overflow:hidden}
+    .kicker{text-transform:uppercase;letter-spacing:.25em;color:var(--muted);font-size:.78rem}
+    h1{margin:0;font-family:'Playfair Display',serif;font-size:clamp(2.2rem,5vw,3.4rem)}
+    .sub{margin:0;color:var(--muted);max-width:620px}
+
+    .content{max-width:var(--max);margin:24px auto 90px auto;padding:0 clamp(1.5rem,5vw,3rem);display:grid;grid-template-columns:2fr 1fr;gap:30px}
+    .card{background:rgba(5,6,8,.72);border:1px solid var(--soft);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+    .card > .inner{padding:28px;display:grid;gap:20px}
+
+    form{display:grid;gap:22px}
+    fieldset{border:none;margin:0;padding:0;display:grid;gap:14px}
+    legend{font-size:.9rem;text-transform:uppercase;letter-spacing:.18em;color:var(--gold);font-weight:600}
+    label{display:flex;flex-direction:column;gap:8px;color:var(--muted);font-size:.86rem;text-transform:uppercase;letter-spacing:.06em}
+    input,select,textarea{padding:12px 14px;border-radius:12px;border:1px solid rgba(212,175,55,.35);background:rgba(5,6,8,.78);color:var(--text);font-size:.95rem;outline:none}
+    textarea{min-height:110px;resize:vertical}
+    input:focus,select:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(212,175,55,.22)}
+
+    .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+    .upload-label{
+      position:relative;
+      border:1px dashed rgba(212,175,55,.35);
+      border-radius:14px;
+      padding:16px;
+      background:rgba(5,6,8,.65);
+      display:grid;
+      gap:8px;
+      cursor:pointer;
+      transition:border-color .28s ease,background .28s ease;
+    }
+    .upload-label:hover{border-color:var(--gold);background:rgba(5,6,8,.78)}
+    .upload-label input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer}
+    .upload-title{font-weight:600;letter-spacing:.05em}
+    .upload-note{color:var(--muted);font-size:.85rem}
+    .upload-status{color:var(--gold);font-size:.85rem}
+
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 30px;border-radius:999px;border:none;background:linear-gradient(135deg,var(--gold),var(--accent));color:#111;font-weight:800;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:transform .22s ease,box-shadow .22s ease;position:relative;overflow:hidden}
+    .btn:hover{transform:translateY(-2px);box-shadow:0 24px 45px rgba(212,175,55,.28)}
+
+    .steps{display:grid;gap:14px}
+    .step{display:flex;gap:12px;padding:14px;border-radius:12px;border:1px solid var(--soft);background:rgba(5,6,8,.6)}
+    .step strong{color:var(--gold);letter-spacing:.14em}
+    .muted{color:var(--muted)}
+
+    .aside{position:sticky;top:26px;display:grid;gap:18px}
+    .aside .mini{display:grid;gap:8px;padding:18px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06)}
+    .aside .mini strong{color:var(--gold);font-size:.88rem;letter-spacing:.08em;text-transform:uppercase}
+
+    footer{padding:40px clamp(1.5rem,5vw,3rem) 70px;background:var(--bg-alt);color:var(--muted);text-align:center;border-top:1px solid rgba(255,255,255,.06)}
+
+    @media(max-width:960px){.content{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="top">
+      <a class="brand" href="homepage.html">Aurum<span>Drive</span></a>
+      <div class="links">
+        <a href="homepage.html#cars">Fleet</a>
+        <a href="booking.html">Book</a>
+        <a href="homepage.html#contact">Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <span class="kicker">Owner Program</span>
+      <h1>List Your Car. Earn with Confidence.</h1>
+      <p class="sub">Join a curated network of premium vehicles. We handle vetting, guest support, detailing, and delivery so you earn stress‑free.</p>
+    </div>
+  </section>
+
+  <div class="content">
+    <div class="card">
+      <div class="inner">
+        <form id="listForm">
+          <fieldset>
+            <legend>Owner Details</legend>
+            <div class="grid2">
+              <label for="ownerName">Full Name
+                <input id="ownerName" name="ownerName" required />
+              </label>
+              <label for="ownerPhone">Phone
+                <input id="ownerPhone" name="ownerPhone" type="tel" placeholder="e.g. +254 700 000 000" required />
+              </label>
+              <label for="ownerEmail">Email
+                <input id="ownerEmail" name="ownerEmail" type="email" required />
+              </label>
+              <label for="ownerCity">City
+                <input id="ownerCity" name="ownerCity" placeholder="Nairobi, Mombasa..." />
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Vehicle Details</legend>
+            <div class="grid2">
+              <label for="make">Make
+                <input id="make" name="make" placeholder="Toyota" required />
+              </label>
+              <label for="model">Model
+                <input id="model" name="model" placeholder="Land Cruiser" required />
+              </label>
+              <label for="year">Year
+                <input id="year" name="year" type="number" min="1995" max="2026" placeholder="2021" required />
+              </label>
+              <label for="transmission">Transmission
+                <select id="transmission" name="transmission">
+                  <option>Automatic</option>
+                  <option>Manual</option>
+                </select>
+              </label>
+              <label for="fuel">Fuel Type
+                <select id="fuel" name="fuel">
+                  <option>Petrol</option>
+                  <option>Diesel</option>
+                  <option>Hybrid</option>
+                  <option>Electric</option>
+                </select>
+              </label>
+              <label for="rate">Suggested Daily Rate (Ksh)
+                <input id="rate" name="rate" type="number" min="1000" step="100" placeholder="18000" />
+              </label>
+            </div>
+            <label for="highlights">Highlights
+              <textarea id="highlights" name="highlights" placeholder="e.g. Low mileage, panoramic roof, 360° cameras..."></textarea>
+            </label>
+          </fieldset>
+
+          <fieldset>
+            <legend>Program</legend>
+            <div class="grid2">
+              <label for="handover">Handover Preference
+                <select id="handover" name="handover">
+                  <option>Owner-delivered</option>
+                  <option>Concierge pickup</option>
+                </select>
+              </label>
+              <label for="availability">Availability
+                <select id="availability" name="availability">
+                  <option>Full-time</option>
+                  <option>Weekends</option>
+                  <option>Custom calendar</option>
+                </select>
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Uploads</legend>
+            <div class="grid2">
+              <label class="upload-label">
+                <span class="upload-title">Vehicle Photos</span>
+                <span class="upload-note">Add up to 5 recent exterior/interior shots. JPG/PNG.</span>
+                <span class="upload-status" data-owner-upload="photos">No files selected</span>
+                <input id="vehiclePhotos" name="vehiclePhotos" type="file" accept="image/*" multiple data-owner-target="photos" />
+              </label>
+              <label class="upload-label">
+                <span class="upload-title">Proof of Ownership / Logbook</span>
+                <span class="upload-note">Upload the latest logbook or lease agreement (PDF or image).</span>
+                <span class="upload-status" data-owner-upload="ownership">No file selected</span>
+                <input id="ownershipProof" name="ownershipProof" type="file" accept=".pdf,image/*" data-owner-target="ownership" />
+              </label>
+            </div>
+          </fieldset>
+
+          <button class="btn" type="submit">Request Onboarding</button>
+        </form>
+      </div>
+    </div>
+
+    <aside class="aside">
+      <div class="mini">
+        <strong>How It Works</strong>
+        <div class="steps">
+          <div class="step"><strong>01</strong> <span class="muted">Submit your vehicle for review with photos and details.</span></div>
+          <div class="step"><strong>02</strong> <span class="muted">We complete verification, insurance, and a detailing session.</span></div>
+          <div class="step"><strong>03</strong> <span class="muted">Your listing goes live—bookings and concierge support begin.</span></div>
+        </div>
+      </div>
+      <div class="mini">
+        <strong>Owner Benefits</strong>
+        <span class="muted">Damage cover, fast payouts, professional photos, and pricing optimization.</span>
+      </div>
+      <div class="mini">
+        <strong>Need Help?</strong>
+        <span class="muted">Call <a href="tel:+254700000001" style="color:var(--accent);font-weight:600">+254 700 000 001</a></span>
+      </div>
+    </aside>
+  </div>
+
+  <footer>
+    © 2025 Aurum Drive Owner Program. All rights reserved.
+  </footer>
+
+  <script>
+    const form = document.getElementById('listForm');
+    const uploadInputs = form.querySelectorAll('[data-owner-target]');
+    const MAX_PHOTOS = 5;
+    const MAX_SIZE = 8 * 1024 * 1024; // 8MB per file
+    const allowedImages = ['image/jpeg','image/png','image/webp','image/gif'];
+    function validateOwnerUploads(input){
+      const target = input.dataset.ownerTarget;
+      const files = Array.from(input.files || []);
+      if(target === 'photos' && files.length > MAX_PHOTOS){
+        alert(`Please select up to ${MAX_PHOTOS} photos.`);
+        input.value = '';
+        return false;
+      }
+      for(const f of files){
+        if(target === 'photos' && !allowedImages.includes(f.type)){
+          alert(`Unsupported image type: ${f.name}`);
+          input.value = '';
+          return false;
+        }
+        if(f.size > MAX_SIZE){
+          alert(`${f.name} exceeds 8MB size limit.`);
+          input.value = '';
+          return false;
+        }
+      }
+      return true;
+    }
+
+    function updateOwnerUploadStatus(){
+      uploadInputs.forEach(input=>{
+        const target = input.dataset.ownerTarget;
+        const display = form.querySelector(`[data-owner-upload="${target}"]`);
+        if(!display) return;
+        if(input.files && input.files.length){
+          const names = Array.from(input.files).map(file=>file.name).join(', ');
+          display.textContent = names;
+        } else {
+          display.textContent = target === 'photos' ? 'No files selected' : 'No file selected';
+        }
+      });
+    }
+
+    uploadInputs.forEach(input=>{
+      input.addEventListener('change', () => {
+        if(validateOwnerUploads(input)){
+          updateOwnerUploadStatus();
+        }
+      });
+    });
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const fd = new FormData(form);
+      fetch('http://localhost:4000/api/owners', {
+        method: 'POST',
+        body: fd
+      }).then(r => r.json()).then(resp => {
+        if(!resp.ok) throw new Error(resp.error || 'Failed to submit');
+        alert('Thanks! Your owner request has been received. Reference: ' + resp.id);
+        form.reset();
+        updateOwnerUploadStatus();
+      }).catch(err => {
+        alert('Submission failed: ' + err.message);
+      });
+    });
+
+    updateOwnerUploadStatus();
+  </script>
+</body>
+</html>

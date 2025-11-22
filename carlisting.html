@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="List your car with MOTIV - Kenya's premium car rental marketplace">
+    <title>MOTIV — List Your Car</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;700&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+    <style>
+        :root{ --bg: #0a0b10; --panel: #0f1116; --muted: #9aa0a8; --white: #e9eef6; --blue: #00bfff; --violet: #8a2be2; --glow: linear-gradient(90deg,var(--blue),var(--violet)); --radius: 12px; --maxw: 1100px; }
+        *{box-sizing:border-box}
+        html,body{height:100%}
+        body{ margin:0; font-family: "Montserrat", system-ui, sans-serif; background: radial-gradient(1200px 600px at 10% 10%, rgba(0,191,255,0.04), transparent), var(--bg); color:var(--white); padding:28px 20px; display:flex; justify-content:center; }
+        .sheet{ width:100%; max-width:var(--maxw); background: rgba(255,255,255,0.02); border-radius:16px; padding:28px; border:1px solid rgba(255,255,255,0.03); box-shadow: 0 10px 40px rgba(2,6,23,0.6); }
+        header{ display:flex; justify-content:space-between; align-items:center; gap:16px; margin-bottom:18px; }
+        .brand{ font-family:"Playfair Display", serif; font-size:1.6rem; background: var(--glow); -webkit-background-clip:text; color:transparent; }
+        .sub{ color:var(--muted); font-size:0.92rem; }
+        main{display:grid; grid-template-columns: 1fr 420px; gap:20px;}
+        @media (max-width:980px){ main{grid-template-columns:1fr} }
+        form.list-form{ background:transparent; padding:6px; }
+        .group{ display:flex; gap:12px; margin-bottom:12px; }
+        .field{ flex:1; display:flex; flex-direction:column; }
+        label{ font-size:0.85rem; color:var(--muted); margin-bottom:8px; }
+        input, select, textarea{ background: rgba(255,255,255,0.02); border:1px solid rgba(255,255,255,0.04); color:var(--white); padding:10px 12px; border-radius:10px; outline:none; }
+        input:focus{ border-color:rgba(0,191,255,0.6); }
+        .uploader{ border:1px dashed rgba(255,255,255,0.04); padding:12px; border-radius:10px; }
+        .btn{ padding:10px 16px; border-radius:10px; border:none; cursor:pointer; font-weight:700; background:var(--glow); color:#02030a; }
+        .thumbs{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+        .thumb{ width:88px;height:60px;border-radius:8px;overflow:hidden; background:#040405; display:inline-flex;align-items:center;justify-content:center; }
+        .thumb img{width:100%;height:100%;object-fit:cover;}
+    </style>
+</head>
+<body>
+  <div class="sheet">
+    <header>
+      <div><div class="brand">MOTIV</div><div class="sub">List Your Car</div></div>
+    </header>
+
+    <main>
+      <form id="listForm" class="list-form">
+        <div class="group">
+          <div class="field"><label>Owner Full Name</label><input id="ownerName" name="ownerName" required /></div>
+          <div class="field"><label>Phone</label><input id="ownerPhone" name="ownerPhone" type="tel" required /></div>
+        </div>
+        <div class="group">
+          <div class="field"><label>Email</label><input id="ownerEmail" name="ownerEmail" type="email" required /></div>
+          <div class="field"><label>City / Location</label><input id="city" name="city" required /></div>
+        </div>
+        <div style="margin:10px 0;font-weight:600;color:var(--muted)">Car Details</div>
+        <div class="group">
+          <div class="field"><label>Make</label><input id="make" name="make" placeholder="Toyota" required /></div>
+          <div class="field"><label>Model</label><input id="model" name="model" placeholder="Land Cruiser" required /></div>
+        </div>
+        <div class="group">
+          <div class="field"><label>Year</label><input id="year" name="year" type="number" required /></div>
+          <div class="field"><label>Fuel</label>
+            <select id="fuel" name="fuel">
+                <option>Petrol</option><option>Diesel</option><option>Hybrid</option><option>Electric</option>
+            </select>
+          </div>
+        </div>
+        <div class="group">
+          <div class="field"><label>Transmission</label>
+            <select id="transmission" name="transmission">
+                <option>Automatic</option><option>Manual</option>
+            </select>
+          </div>
+          <div class="field"><label>Price per day (Ksh)</label><input id="price" name="rate" type="number" required /></div>
+        </div>
+
+        <div class="field"><label>Highlights / Description</label><textarea id="desc" name="highlights"></textarea></div>
+
+        <!-- Images -->
+        <div style="margin-top:12px">
+          <label>Vehicle Photos (Max 5)</label>
+          <div class="uploader">
+            <input id="vehiclePhotos" name="vehiclePhotos" type="file" accept="image/*" multiple />
+            <div class="thumbs" id="thumbs"></div>
+          </div>
+        </div>
+
+        <!-- Added Missing File Input for Server -->
+        <div style="margin-top:12px">
+            <label>Proof of Ownership (Logbook/PDF)</label>
+            <div class="uploader">
+              <input id="ownershipProof" name="ownershipProof" type="file" accept=".pdf,image/*" required />
+            </div>
+        </div>
+
+        <div style="margin-top:14px"><button type="submit" class="btn" id="submitBtn">Publish Listing</button></div>
+      </form>
+
+      <aside style="background:rgba(255,255,255,0.02);padding:18px;border-radius:12px;height:fit-content">
+        <h4>Preview</h4>
+        <div style="font-size:0.9rem;color:var(--muted)">Upload photos to see them here.</div>
+        <div id="previewArea" style="margin-top:10px;height:180px;background:#000;border-radius:8px;overflow:hidden">
+            <img src="" id="mainPreview" style="width:100%;height:100%;object-fit:cover;display:none">
+        </div>
+        <div style="margin-top:12px;font-weight:bold" id="prevTitle">Car Model</div>
+        <div style="color:var(--blue)" id="prevPrice">Ksh 0 / day</div>
+      </aside>
+    </main>
+  </div>
+
+  <script>
+    const form = document.getElementById('listForm');
+    const thumbs = document.getElementById('thumbs');
+    const mainPreview = document.getElementById('mainPreview');
+
+    // Preview Logic
+    document.getElementById('vehiclePhotos').addEventListener('change', (e)=>{
+        thumbs.innerHTML = '';
+        const files = Array.from(e.target.files).slice(0,5);
+        if(files.length > 0) {
+            mainPreview.src = URL.createObjectURL(files[0]);
+            mainPreview.style.display = 'block';
+        }
+        files.forEach(f=>{
+            const img = document.createElement('img');
+            img.src = URL.createObjectURL(f);
+            const d = document.createElement('div');
+            d.className = 'thumb';
+            d.appendChild(img);
+            thumbs.appendChild(d);
+        });
+    });
+    
+    ['make','model'].forEach(id => {
+        document.getElementById(id).addEventListener('input', () => {
+            document.getElementById('prevTitle').textContent = 
+                (document.getElementById('make').value + ' ' + document.getElementById('model').value).trim() || 'Car Model';
+        });
+    });
+    document.getElementById('price').addEventListener('input', (e) => {
+        document.getElementById('prevPrice').textContent = 'Ksh ' + (e.target.value || 0) + ' / day';
+    });
+
+    // --- UPDATED: REAL BACKEND SUBMISSION ---
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('submitBtn');
+      btn.disabled = true;
+      btn.textContent = 'Uploading...';
+
+      const fd = new FormData(form);
+      
+      try {
+        const res = await fetch('http://localhost:4000/api/owners', {
+            method: 'POST',
+            body: fd
+        });
+        const data = await res.json();
+        
+        if(data.ok) {
+            alert('Listing published successfully! Ref: ' + data.id);
+            window.location.href = 'homepage.html';
+        } else {
+            throw new Error(data.error || 'Submission failed');
+        }
+      } catch (err) {
+        alert('Error: ' + err.message);
+        btn.disabled = false;
+        btn.textContent = 'Publish Listing';
+      }
+    });
+  </script>
+</body>
+</html>

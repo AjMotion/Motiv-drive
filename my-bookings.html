@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Aurum Drive — My Bookings</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&family=Playfair+Display:wght@600&display=swap" rel="stylesheet" />
+  <style>
+    :root{--bg:#050608;--bg-alt:#0b0d14;--text:#f5f6f9;--muted:#9ea3af;--gold:#d4af37;--accent:#f3e39f;--soft:rgba(255,255,255,0.08);--radius:18px;--max:1100px;--shadow:0 24px 60px rgba(5,6,8,0.65)}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:'Montserrat',sans-serif;background:radial-gradient(900px 520px at 80% 85%,rgba(255,255,255,0.04),transparent),var(--bg);color:var(--text);line-height:1.5}
+    a{text-decoration:none;color:inherit}
+    header{padding:26px clamp(1.5rem,5vw,3rem) 12px}
+    .top{max-width:var(--max);margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .brand{font-family:'Playfair Display',serif;font-size:1.55rem;letter-spacing:.08em;text-transform:uppercase;display:flex;align-items:center;gap:10px}
+    .brand span{padding:4px 12px;border-radius:999px;background:linear-gradient(135deg,var(--gold),var(--accent));color:#111;font-weight:700;font-size:.85rem}
+    .links{display:flex;gap:18px;color:var(--muted);font-size:.95rem}
+    .links a:hover{color:var(--accent)}
+
+    .wrap{max-width:var(--max);margin:0 auto 80px auto;padding:0 clamp(1.5rem,5vw,3rem)}
+    h1{margin:0 0 8px 0;font-family:'Playfair Display',serif;font-size:clamp(2rem,4vw,3rem)}
+    .sub{margin:0 0 24px 0;color:var(--muted)}
+
+    .filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:16px 0 24px 0}
+    .filters select,.filters input{padding:10px 12px;border-radius:12px;border:1px solid rgba(212,175,55,.35);background:rgba(5,6,8,.78);color:var(--text)}
+
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+    .card{background:rgba(5,6,8,.72);border:1px solid var(--soft);border-radius:16px;box-shadow:var(--shadow);overflow:hidden;display:grid}
+    .card .inner{padding:18px;display:grid;gap:8px}
+    .muted{color:var(--muted)}
+    .tag{display:inline-block;padding:6px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.1);font-size:.78rem}
+    .tag.gold{border-color:rgba(212,175,55,.35);color:var(--gold)}
+
+    .btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;padding:10px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.12);color:var(--text);background:transparent;cursor:pointer}
+    .btn.primary{border:none;background:linear-gradient(135deg,var(--gold),var(--accent));color:#111;font-weight:700}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="top">
+      <a class="brand" href="homepage.html">Aurum<span>Drive</span></a>
+      <div class="links">
+        <a href="homepage.html#cars">Fleet</a>
+        <a href="booking.html">Book</a>
+        <a href="list.html">List Your Car</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <h1>My Bookings</h1>
+    <p class="sub">Recent booking requests submitted from this site. For full details and changes, contact our concierge team.</p>
+
+    <div class="filters">
+      <input id="q" placeholder="Search by name, phone, model..." />
+      <select id="cat">
+        <option value="">Any category</option>
+        <option>Economy</option>
+        <option>Mid-Range</option>
+        <option>Luxury</option>
+        <option>SUV</option>
+      </select>
+      <select id="pay">
+        <option value="">Any payment</option>
+        <option>Pay on Delivery</option>
+        <option>Bank Transfer</option>
+        <option>Online Payment</option>
+      </select>
+    </div>
+
+    <div id="list" class="grid"></div>
+  </div>
+
+  <script>
+    const API = 'http://localhost:4000';
+    const list = document.getElementById('list');
+    const q = document.getElementById('q');
+    const cat = document.getElementById('cat');
+    const pay = document.getElementById('pay');
+    let rows = [];
+
+    function fmtDate(s){
+      if(!s) return '';
+      const d = new Date(s);
+      if(isNaN(d)) return s;
+      return d.toLocaleString();
+    }
+
+    function render(){
+      const term = (q.value || '').toLowerCase();
+      const category = cat.value || '';
+      const payment = pay.value || '';
+      const filtered = rows.filter(r => {
+        const text = [r.guest_name,r.phone,r.email,r.model,r.category].filter(Boolean).join(' ').toLowerCase();
+        const termOk = !term || text.includes(term);
+        const catOk = !category || r.category === category;
+        const payOk = !payment || r.payment === payment;
+        return termOk && catOk && payOk;
+      });
+      list.innerHTML = filtered.map(r => `
+        <article class="card">
+          <div class="inner">
+            <div><span class="tag gold">${r.id}</span></div>
+            <div><strong>${r.category || ''} ${r.model || ''}</strong></div>
+            <div class="muted">Pickup: ${r.pickup_location || ''} • Return: ${r.dropoff_location || ''}</div>
+            <div class="muted">Window: ${r.pickup_datetime || ''} → ${r.return_datetime || ''}</div>
+            <div class="muted">Guest: ${r.guest_name || ''} • ${r.phone || ''}</div>
+            <div class="muted">Payment: ${r.payment || ''} • Extras: ${r.extras || 'None'}</div>
+            <div class="muted">Created: ${fmtDate(r.created_at)}</div>
+            <div class="btns">
+              <button class="btn" onclick="window.open('${API}/uploads','_blank')">Uploads</button>
+              <button class="btn primary" onclick="printQuote('${r.id}')">Print Quote</button>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function printQuote(ref){
+      const r = rows.find(x=>x.id===ref);
+      if(!r) return;
+      const w = window.open('', '_blank');
+      if(!w) return;
+      w.document.write(`<!doctype html><html><head><meta charset='utf-8'><title>Booking Quote ${r.id}</title>
+        <style>body{font-family:Arial,Helvetica,sans-serif;line-height:1.6;padding:24px}h1{margin:0 0 6px 0}.muted{color:#555}.box{border:1px solid #ddd;border-radius:8px;padding:16px;margin:12px 0}.label{font-weight:bold}</style>
+      </head><body>
+        <h1>Aurum Drive — Booking Quote</h1>
+        <div class="muted">Reference: ${r.id}</div>
+        <div class="box"><span class="label">Vehicle:</span> ${r.category || ''} ${r.model || ''}</div>
+        <div class="box"><span class="label">Dates:</span> ${r.pickup_datetime || ''} → ${r.return_datetime || ''}</div>
+        <div class="box"><span class="label">Locations:</span> Pickup ${r.pickup_location || ''} • Return ${r.dropoff_location || ''}</div>
+        <div class="box"><span class="label">Extras:</span> ${r.extras || 'None'}</div>
+        <div class="box"><span class="label">Guest:</span> ${r.guest_name || ''} • ${r.phone || ''} • ${r.email || ''}</div>
+        <p class="muted">Note: Rates are indicative. Final price confirmed by concierge.</p>
+        <script>window.print();<\/script>
+      </body></html>`);
+      w.document.close();
+    }
+
+    function load(){
+      fetch(`${API}/api/bookings`).then(r=>r.json()).then(data=>{ rows = data; render(); });
+    }
+
+    [q,cat,pay].forEach(el=> el.addEventListener('input', render));
+    load();
+    window.printQuote = printQuote;
+  </script>
+</body>
+</html>
